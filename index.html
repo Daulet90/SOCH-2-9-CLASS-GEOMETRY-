@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ТЖБ №2 · Геометрия · 9Ә</title>
+<style>
+  :root{
+    --ink:#1b2430; --muted:#5b6675; --line:#d6dbe3; --soft:#f4f6f9;
+    --navy:#1f3a68; --navy-2:#2c4f8a; --ok:#2e6b3f; --bad:#a3322b; --warn:#8a5a00;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:#eef1f5;color:var(--ink);font-family:"Times New Roman",Georgia,"PT Serif",serif;font-size:18px;line-height:1.5}
+  .wrap{max-width:820px;margin:0 auto;padding:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:22px 24px}
+  h1,h2,h3{font-weight:700;margin:0}
+  .center{text-align:center}
+  .muted{color:var(--muted)}
+  .small{font-size:15px}
+  hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+
+  /* Бастапқы бет */
+  .doc-head .kind{font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .doc-head h1{font-size:26px;margin:6px 0 4px}
+  .doc-head .topic{font-size:20px;font-style:italic}
+  .meta{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:14px 0;font-size:17px}
+  .meta b{font-weight:700}
+  label.lbl{display:block;font-weight:700;margin:14px 0 6px;font-size:16px}
+  input.txt,select{width:100%;font:inherit;font-size:17px;padding:10px 12px;border:1px solid #b9c1cc;border-radius:4px;background:#fff;color:var(--ink)}
+  input.txt:focus,select:focus{outline:2px solid var(--navy-2);outline-offset:0;border-color:var(--navy-2)}
+  .variants{display:flex;gap:10px}
+  .variants label{flex:1;border:1px solid #b9c1cc;border-radius:4px;padding:10px;text-align:center;cursor:pointer;user-select:none}
+  .variants input{display:none}
+  .variants label.on{border-color:var(--navy);background:#e8eef8;font-weight:700}
+  .rules{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:12px 16px;font-size:16px;margin-top:16px}
+  .rules ul{margin:6px 0 0;padding-left:20px}
+  .btn{font:inherit;font-size:17px;padding:10px 20px;border-radius:4px;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer}
+  .btn:disabled{background:#aab3c0;border-color:#aab3c0;cursor:not-allowed}
+  .btn.ghost{background:#fff;color:var(--navy)}
+  .btn.ghost:disabled{color:#aab3c0;border-color:#cfd5de;background:#fff}
+  .btn-row{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+
+  /* Тест беті */
+  .topbar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+  .topbar .in{max-width:820px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .who{font-size:15px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .timer{font-family:"Courier New",monospace;font-size:20px;font-weight:700;border:1px solid var(--line);padding:3px 10px;border-radius:4px;min-width:92px;text-align:center}
+  .timer.low{color:var(--bad);border-color:var(--bad)}
+  .qmap{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+  .qmap button{font:inherit;font-size:15px;width:38px;height:34px;border:1px solid #b9c1cc;background:#fff;border-radius:4px;cursor:pointer;color:var(--ink)}
+  .qmap button.done{background:#e8eef8;border-color:var(--navy-2)}
+  .qmap button.cur{outline:2px solid var(--navy);font-weight:700}
+  .qhead{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px}
+  .qhead h2{font-size:21px}
+  .qhead .pts{font-size:15px;color:var(--muted)}
+  .qtext{margin:8px 0 10px}
+  .fig{display:block;max-width:100%;height:auto;margin:10px auto;background:#fff}
+  .figbox{border:1px solid var(--line);border-radius:4px;padding:6px;margin:10px 0;background:#fff}
+  .opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .opt{display:flex;align-items:center;gap:10px;border:1px solid #c7ced8;border-radius:4px;padding:10px 12px;cursor:pointer}
+  .opt.on{border-color:var(--navy);background:#e8eef8}
+  .opt input{width:18px;height:18px;accent-color:var(--navy)}
+  .opt .let{font-weight:700;min-width:22px}
+  .field{border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin:10px 0;background:var(--soft)}
+  .field .flabel{font-weight:700;margin-bottom:6px}
+  .parts{display:flex;flex-wrap:wrap;gap:14px}
+  .part{display:flex;flex-direction:column;gap:6px;min-width:150px;flex:1}
+  .part .row{display:flex;align-items:center;gap:6px}
+  .part .row span{white-space:nowrap;font-style:italic}
+  .part input{width:100%;font:inherit;font-size:18px;padding:8px 10px;border:1px solid #b9c1cc;border-radius:4px;background:#fff}
+  .part input:focus{outline:2px solid var(--navy-2);border-color:var(--navy-2)}
+  .keys{display:flex;gap:6px;padding-left:26px}
+  .keys button{font:inherit;font-size:18px;min-width:46px;height:36px;border:1px solid #9aa5b4;background:#fff;border-radius:4px;cursor:pointer;color:var(--ink)}
+  .keys button:active{background:#e8eef8}
+  .hint{font-size:14px;color:var(--muted);margin-top:4px}
+  .vec{position:relative;display:inline-block;font-style:italic;font-weight:700}
+  .vec::after{content:"→";position:absolute;left:0;right:0;top:-.72em;font-size:.7em;text-align:center;font-style:normal}
+  .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.1}
+  .frac span:first-child{border-bottom:1px solid currentColor;padding:0 2px}
+
+  /* Модальды терезе */
+  .modal{position:fixed;inset:0;background:rgba(20,28,40,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+  .modal.show{display:flex}
+  .modal .box{background:#fff;border-radius:6px;max-width:460px;width:100%;padding:20px 22px;border-top:4px solid var(--navy)}
+  .modal .box.warn{border-top-color:var(--bad)}
+  .modal h3{font-size:20px;margin-bottom:8px}
+
+  /* Нәтиже */
+  .score{font-size:40px;font-weight:700;color:var(--navy);margin:6px 0}
+  table.res{width:100%;border-collapse:collapse;font-size:16px;margin-top:10px}
+  table.res th,table.res td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+  table.res th{background:var(--soft)}
+  .status{margin-top:12px;font-size:15px}
+  .status.ok{color:var(--ok)} .status.bad{color:var(--bad)}
+  .hidden{display:none!important}
+  @media (max-width:560px){
+    body{font-size:17px}
+    .card{padding:16px}
+    .doc-head h1{font-size:22px}
+    .part{min-width:130px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== 1. Бастапқы бет ========== -->
+<section id="startScreen" class="wrap">
+  <div class="card">
+    <div class="doc-head center">
+      <div class="kind">Тоқсандық жиынтық бағалау №2 · ІІ тоқсан</div>
+      <h1>Тоқсандық жиынтық бағалау №2 · ІІ тоқсан</h1>
+      <div class="topic">«Жазықтықтағы түрлендірулер»</div>
+    </div>
+    <div class="meta">
+      <b>Пән:</b><span>Геометрия</span>
+      <b>Сынып:</b><span>9Ә</span>
+      <b>Уақыты:</b><span>40 минут</span>
+      <b>Максимал балл:</b><span>20</span>
+      <b>Мұғалім:</b><span>математика пәнінің мұғалімі – Кунгозин Даулет Багдашұлы</span>
+    </div>
+    <hr>
+    <label class="lbl" for="fio">Аты-жөніңіз (тегі, аты)</label>
+    <input id="fio" class="txt" type="text" autocomplete="off" placeholder="Введите ФИ">
+
+    <label class="lbl" for="cls">Сынып</label>
+    <select id="cls">
+      <option value="">— таңдаңыз —</option>
+      <option value="9Ә">9Ә</option>
+    </select>
+
+    <label class="lbl">Нұсқа</label>
+    <div class="variants" id="variants">
+      <label data-v="1"><input type="radio" name="var" value="1">1-нұсқа</label>
+      <label data-v="2"><input type="radio" name="var" value="2">2-нұсқа</label>
+    </div>
+
+    <div class="rules">
+      <b>Ережелер:</b>
+      <ul>
+        <li>Тест 12 тапсырмадан тұрады, жалпы уақыт – 40 минут. Уақыт біткенде тест автоматты түрде аяқталады.</li>
+        <li>Сандық жауапта бөлшекті <b>a/b</b> түрінде немесе ондық бөлшек түрінде (5,5 не 5.5) жазуға болады. «−» және «/» батырмалары өріс астында орналасқан.</li>
+        <li>Тест кезінде бетті жиыстыруға немесе басқа қойындыға өтуге болмайды: <b>әр жиыстыру үшін баға 1 балға төмендетіледі</b>.</li>
+      </ul>
+    </div>
+    <div class="btn-row" style="justify-content:flex-end">
+      <button id="btnNext" class="btn" disabled>Келесі →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 2. Тест беті ========== -->
+<section id="testScreen" class="hidden">
+  <div class="topbar"><div class="in">
+    <div class="who" id="whoLine"></div>
+    <div class="timer" id="timer">40:00</div>
+  </div></div>
+  <div class="wrap">
+    <div class="qmap" id="qmap"></div>
+    <div class="card" id="qcard"></div>
+    <div class="btn-row">
+      <button class="btn ghost" id="btnPrev">← Алдыңғы</button>
+      <button class="btn ghost" id="btnFwd">Келесі →</button>
+    </div>
+    <div class="btn-row" style="justify-content:center">
+      <button class="btn" id="btnFinish">Тестті аяқтау</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 3. Нәтиже беті ========== -->
+<section id="resultScreen" class="wrap hidden">
+  <div class="card" id="resultCard"></div>
+</section>
+
+<!-- Модальды терезелер -->
+<div class="modal" id="mBlur"><div class="box warn">
+  <h3>Назар аударыңыз!</h3>
+  <p id="mBlurText"></p>
+  <div class="btn-row" style="justify-content:flex-end"><button class="btn" id="mBlurOk">Түсіндім, жалғастыру</button></div>
+</div></div>
+
+<div class="modal" id="mFinish"><div class="box">
+  <h3>Тестті аяқтау</h3>
+  <p id="mFinishText"></p>
+  <div class="btn-row">
+    <button class="btn ghost" id="mFinishNo">Оралу</button>
+    <button class="btn" id="mFinishYes">Иә, аяқтау</button>
+  </div>
+</div></div>
+
+<script>
+/* ================== БАПТАУЛАР ================== */
+// Apps Script веб-қосымшасының URL-ін осында қойыңыз:
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwSWw0wq53cnfVzLLHc-oPFiBh52FnIQ3Fw69MjP2iL5SdVmXzon_e3oqmeHnlDj2On7Q/exec';
+const TOTAL_TIME = 40 * 60;      // секунд
+const MAX_SCORE = 20;
+const PENALTY_PER_BLUR = 1;      // әр жиыстыру үшін айыппұл (балл)
+const TEST_ID = 'tzhb2_geom9';
+
+/* ================== SVG КӨМЕКШІЛЕРІ ================== */
+const NAVY = '#1f3a68', GRID = '#dde2ea', AX = '#333';
+function T(x, y, s, o = {}) {
+  return `<text x="${x}" y="${y}" font-family="Times New Roman,serif" font-size="${o.fs || 15}" ${o.it ? 'font-style="italic"' : ''} ${o.b ? 'font-weight="700"' : ''} text-anchor="${o.a || 'middle'}" fill="${o.c || '#111'}">${s}</text>`;
+}
+function L(p, q, o = {}) {
+  return `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${o.c || NAVY}" stroke-width="${o.w || 2}" ${o.d ? 'stroke-dasharray="5 4"' : ''}/>`;
+}
+function Dot(p, c = NAVY) { return `<circle cx="${p[0]}" cy="${p[1]}" r="3.2" fill="${c}"/>`; }
+function centroid(pts) { return [pts.reduce((s, p) => s + p[0], 0) / pts.length, pts.reduce((s, p) => s + p[1], 0) / pts.length]; }
+function away(p, c, d) { const vx = p[0] - c[0], vy = p[1] - c[1], l = Math.hypot(vx, vy) || 1; return [p[0] + vx / l * d, p[1] + vy / l * d + 5]; }
+function lerp(p, q, t) { return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]; }
+function sideLabel(p, q, c, txt, d = 14) {
+  const m = lerp(p, q, .5); let nx = -(q[1] - p[1]), ny = q[0] - p[0]; const l = Math.hypot(nx, ny);
+  nx /= l; ny /= l; if ((m[0] - c[0]) * nx + (m[1] - c[1]) * ny < 0) { nx = -nx; ny = -ny; }
+  return T(m[0] + nx * d, m[1] + ny * d + 5, txt, { fs: 14 });
+}
+function arc(P, Q1, Q2, r) {
+  const a1 = Math.atan2(Q1[1] - P[1], Q1[0] - P[0]), a2 = Math.atan2(Q2[1] - P[1], Q2[0] - P[0]);
+  let d = a2 - a1; while (d < 0) d += 2 * Math.PI; const sweep = d < Math.PI ? 1 : 0;
+  const s = [P[0] + r * Math.cos(a1), P[1] + r * Math.sin(a1)], e = [P[0] + r * Math.cos(a2), P[1] + r * Math.sin(a2)];
+  return `<path d="M${s[0]},${s[1]} A${r},${r} 0 0 ${sweep} ${e[0]},${e[1]}" fill="none" stroke="#444" stroke-width="1.3"/>`;
+}
+
+// Координаталық тор
+function coordGrid(o) {
+  const c = o.cell || 24, mn = o.min, mx = o.max, pad = 22, n = mx - mn, W = n * c + pad * 2;
+  const X = x => pad + (x - mn) * c, Y = y => pad + (mx - y) * c;
+  let s = `<svg class="fig" viewBox="0 0 ${W} ${W}" width="${Math.min(W, 380)}" xmlns="http://www.w3.org/2000/svg">`;
+  for (let i = mn; i <= mx; i++) { s += L([X(i), Y(mn)], [X(i), Y(mx)], { c: GRID, w: 1 }); s += L([X(mn), Y(i)], [X(mx), Y(i)], { c: GRID, w: 1 }); }
+  s += L([X(mn), Y(0)], [X(mx) + 8, Y(0)], { c: AX, w: 1.4 }) + L([X(0), Y(mn) + 0], [X(0), Y(mx) - 8], { c: AX, w: 1.4 });
+  s += `<polygon points="${X(mx) + 10},${Y(0)} ${X(mx) + 2},${Y(0) - 4} ${X(mx) + 2},${Y(0) + 4}" fill="${AX}"/>`;
+  s += `<polygon points="${X(0)},${Y(mx) - 10} ${X(0) - 4},${Y(mx) - 2} ${X(0) + 4},${Y(mx) - 2}" fill="${AX}"/>`;
+  s += T(X(mx) + 4, Y(0) + 18, 'x', { it: 1 }) + T(X(0) + 12, Y(mx) - 4, 'y', { it: 1 }) + T(X(0) - 8, Y(0) + 15, 'O', { fs: 13, it: 1 });
+  for (let i = mn; i <= mx; i++) { if (i === 0) continue; s += T(X(i), Y(0) + 14, i, { fs: 10, c: '#666' }); s += T(X(0) - 9, Y(i) + 4, i, { fs: 10, c: '#666' }); }
+  (o.shapes || []).forEach(sh => {
+    const P = sh.pts.map(p => [X(p[0]), Y(p[1])]), C = centroid(P);
+    s += `<polygon points="${P.map(p => p.join(',')).join(' ')}" fill="rgba(31,58,104,.08)" stroke="${NAVY}" stroke-width="2"/>`;
+    P.forEach((p, i) => { s += Dot(p); const q = away(p, C, 13); s += T(q[0], q[1], sh.names[i], { it: 1, b: 1 }); });
+  });
+  (o.points || []).forEach(pt => { const p = [X(pt.x), Y(pt.y)]; s += Dot(p); s += T(p[0] + (pt.dx || 10), p[1] + (pt.dy || -8), pt.name, { it: 1, b: 1 }); });
+  return s + '</svg>';
+}
+
+// Гомотетия суреті
+function figHomothety(k) {
+  let O, A, B;
+  if (k > 0) { O = [305, 195]; A = [O[0] - 48, O[1] - 20]; B = [O[0] - 26, O[1] - 52]; }
+  else { O = [165, 110]; A = [O[0] - 55, O[1] - 25]; B = [O[0] - 25, O[1] - 52]; }
+  const f = k > 0 ? 2.8 : -1.6;
+  const A1 = [O[0] + f * (A[0] - O[0]), O[1] + f * (A[1] - O[1])], B1 = [O[0] + f * (B[0] - O[0]), O[1] + f * (B[1] - O[1])];
+  let s = `<svg class="fig" viewBox="0 0 340 220" width="340" xmlns="http://www.w3.org/2000/svg">`;
+  s += L(A, A1, { c: '#777', w: 1.2, d: 1 }) + L(B, B1, { c: '#777', w: 1.2, d: 1 }) + L(O, A1, { c: '#777', w: 1.2, d: 1 }) + L(O, B1, { c: '#777', w: 1.2, d: 1 });
+  s += L(A, B) + L(A1, B1, { w: 2.4 });
+  [O, A, B, A1, B1].forEach(p => s += Dot(p));
+  s += k > 0 ? T(O[0] + 12, O[1] + 16, 'O', { it: 1, b: 1 }) : T(O[0] + 4, O[1] - 10, 'O', { it: 1, b: 1 });
+  s += T(A[0] - 12, A[1] + 14, 'A', { it: 1, b: 1 }) + T(B[0] + 12, B[1] - 4, 'B', { it: 1, b: 1 });
+  if (k > 0) s += T(A1[0] - 14, A1[1] + 4, "A′", { it: 1, b: 1 }) + T(B1[0] + 14, B1[1] + 4, "B′", { it: 1, b: 1 });
+  else s += T(A1[0] + 16, A1[1] + 6, "A′", { it: 1, b: 1 }) + T(B1[0] - 6, B1[1] + 18, "B′", { it: 1, b: 1 });
+  s += T(20, 24, `k = ${String(k).replace('-', '−')}`, { a: 'start', it: 1 });
+  return s + '</svg>';
+}
+
+// Екі ұқсас үшбұрыш
+function figSimilar(o) {
+  const base = [[0.32, -0.82], [0, 0], [1, 0]]; // жоғарғы, сол-төменгі, оң-төменгі
+  const y0 = 30 + Math.max(o.s1, o.s2) * 0.82 + 10, x1 = 30, x2 = x1 + o.s1 + 50;
+  const W = x2 + o.s2 + 30, H = y0 + 30;
+  const tri = (x, s) => base.map(p => [x + p[0] * s, y0 + p[1] * s]);
+  let s = `<svg class="fig" viewBox="0 0 ${W} ${H}" width="${Math.min(W, 420)}" xmlns="http://www.w3.org/2000/svg">`;
+  [[tri(x1, o.s1), o.n1, o.l1], [tri(x2, o.s2), o.n2, o.l2]].forEach(([P, N, Ls]) => {
+    const C = centroid(P);
+    s += `<polygon points="${P.map(p => p.join(',')).join(' ')}" fill="rgba(31,58,104,.06)" stroke="${NAVY}" stroke-width="2"/>`;
+    P.forEach((p, i) => { const q = away(p, C, 14); s += T(q[0], q[1], N[i], { it: 1, b: 1 }); });
+    const idx = { 'AB': [0, 1], 'BC': [1, 2], 'AC': [0, 2] };
+    Object.keys(Ls).forEach(k => { const [i, j] = idx[k]; s += sideLabel(P[i], P[j], C, Ls[k]); });
+  });
+  return s + '</svg>';
+}
+
+// DE ∥ AC
+function figParallel(p) {
+  const B = [170, 25], A = [30, 205], C = [310, 205], t = p.BD / (p.BD + p.DA);
+  const D = lerp(B, A, t), E = lerp(B, C, t), G = centroid([A, B, C]);
+  let s = `<svg class="fig" viewBox="0 0 340 235" width="340" xmlns="http://www.w3.org/2000/svg">`;
+  s += `<polygon points="${A} ${B} ${C}" fill="rgba(31,58,104,.06)" stroke="${NAVY}" stroke-width="2"/>`;
+  s += L(D, E, { w: 2 });
+  [A, B, C, D, E].forEach(q => s += Dot(q));
+  s += T(A[0] - 10, A[1] + 16, 'A', { it: 1, b: 1 }) + T(B[0], B[1] - 8, 'B', { it: 1, b: 1 }) + T(C[0] + 10, C[1] + 16, 'C', { it: 1, b: 1 });
+  s += T(D[0] - 14, D[1] + 4, 'D', { it: 1, b: 1 }) + T(E[0] + 14, E[1] + 4, 'E', { it: 1, b: 1 });
+  s += sideLabel(B, D, G, p.BD, 16) + sideLabel(D, A, G, p.DA, 16) + sideLabel(B, E, G, p.BE, 16);
+  s += T((D[0] + E[0]) / 2, D[1] - 7, p.DE, { fs: 14 });
+  s += T((A[0] + C[0]) / 2, A[1] + 20, '?', { fs: 15 });
+  return s + '</svg>';
+}
+
+// Тікбұрышты үшбұрыштағы биіктік
+function figRight(p) {
+  const A = [20, 210], B = [320, 210], H = [128, 210], C = [128, 66];
+  let s = `<svg class="fig" viewBox="0 0 340 240" width="340" xmlns="http://www.w3.org/2000/svg">`;
+  s += `<polygon points="${A} ${B} ${C}" fill="rgba(31,58,104,.06)" stroke="${NAVY}" stroke-width="2"/>`;
+  s += L(C, H, { w: 1.8 });
+  const u1 = [-.6, .8], u2 = [.8, .6], r = 12;
+  s += `<polyline points="${C[0] + r * u1[0]},${C[1] + r * u1[1]} ${C[0] + r * u1[0] + r * u2[0]},${C[1] + r * u1[1] + r * u2[1]} ${C[0] + r * u2[0]},${C[1] + r * u2[1]}" fill="none" stroke="#444" stroke-width="1.3"/>`;
+  s += `<polyline points="${H[0]},${H[1] - 10} ${H[0] + 10},${H[1] - 10} ${H[0] + 10},${H[1]}" fill="none" stroke="#444" stroke-width="1.3"/>`;
+  [A, B, C, H].forEach(q => s += Dot(q));
+  s += T(A[0] - 6, A[1] + 18, 'A', { it: 1, b: 1 }) + T(B[0] + 4, B[1] + 18, 'B', { it: 1, b: 1 }) + T(C[0], C[1] - 9, 'C', { it: 1, b: 1 }) + T(H[0], H[1] + 18, 'H', { it: 1, b: 1 });
+  s += T((A[0] + H[0]) / 2, A[1] - 6, p.AH, { fs: 14 }) + T((H[0] + B[0]) / 2, A[1] - 6, p.HB, { fs: 14 });
+  return s + '</svg>';
+}
+
+// Биссектриса
+function figBisector(p) {
+  const A = [125, 30], B = [25, 205], C = [315, 205];
+  const D = lerp(B, C, p.ab / (p.ab + p.ac)), G = centroid([A, B, C]);
+  let s = `<svg class="fig" viewBox="0 0 340 235" width="340" xmlns="http://www.w3.org/2000/svg">`;
+  s += `<polygon points="${A} ${B} ${C}" fill="rgba(31,58,104,.06)" stroke="${NAVY}" stroke-width="2"/>`;
+  s += L(A, D, { w: 1.8 });
+  s += arc(A, B, D, 26) + arc(A, D, C, 30);
+  [A, B, C, D].forEach(q => s += Dot(q));
+  s += T(A[0], A[1] - 9, 'A', { it: 1, b: 1 }) + T(B[0] - 8, B[1] + 17, 'B', { it: 1, b: 1 }) + T(C[0] + 8, C[1] + 17, 'C', { it: 1, b: 1 }) + T(D[0], D[1] + 18, 'D', { it: 1, b: 1 });
+  s += sideLabel(A, B, G, p.AB, 18) + sideLabel(A, C, G, p.AC, 18);
+  return s + '</svg>';
+}
+
+/* ================== ТАПСЫРМАЛАР ================== */
+// type: 'mc' – бір жауапты таңдау; 'num' – сандық жауап (fields: {label, parts:[атаулар], ans:[мәндер], pts})
+const XY = ['x =', 'y ='];
+const VARIANTS = {
+  1: [
+    { obj: '9.1.4.8', pts: 1, type: 'mc',
+      text: 'Төмендегі түрлендірулердің қайсысы <b>қозғалыс болып табылмайды</b>?',
+      options: ['Параллель көшіру', 'Нүктені центр етіп бұру', '<i>k</i> = 2 болатын гомотетия', 'Осьтік симметрия'], correct: 2 },
+    { obj: '9.1.4.9', pts: 2, type: 'num',
+      text: '<i>ABC</i> үшбұрышының төбелері: <i>A</i>(1; 2), <i>B</i>(4; 2), <i>C</i>(2; 5). <i>Ox</i> осіне қатысты симметрия кезінде үшбұрыш <i>A′B′C′</i> үшбұрышына өтеді. <i>A′</i> және <i>C′</i> нүктелерінің координаталарын табыңыз.',
+      svg: () => coordGrid({ min: -6, max: 6, cell: 24, shapes: [{ pts: [[1, 2], [4, 2], [2, 5]], names: ['A', 'B', 'C'] }] }),
+      fields: [{ label: "A′(x; y)", parts: XY, ans: [1, -2], pts: 1 }, { label: "C′(x; y)", parts: XY, ans: [2, -5], pts: 1 }] },
+    { obj: '9.1.4.8; 9.1.4.9', pts: 2, type: 'num',
+      text: '<i>M</i>(4; −1) нүктесін алдымен <span class="vec">a</span>(−3; 2) векторына параллель көшіріп, <i>M′</i> нүктесін алды. Содан кейін <i>M′</i> нүктесін координаталар басына қатысты центрлік симметриямен түрлендіріп, <i>M″</i> нүктесін алды. <i>M′</i> және <i>M″</i> нүктелерінің координаталарын табыңыз.',
+      fields: [{ label: "M′(x; y)", parts: XY, ans: [1, 1], pts: 1 }, { label: "M″(x; y)", parts: XY, ans: [-1, -1], pts: 1 }] },
+    { obj: '9.1.4.9', pts: 1, type: 'mc',
+      text: '<i>A</i>(3; 0) нүктесін координаталар басы <i>O</i>-ны центр етіп, сағат тіліне <b>қарсы</b> бағытта 90°-қа бұрғанда қандай нүкте шығады?',
+      svg: () => coordGrid({ min: -5, max: 5, cell: 24, points: [{ x: 3, y: 0, name: 'A', dy: -8 }] }),
+      options: ['(0; −3)', '(0; 3)', '(−3; 0)', '(3; 3)'], correct: 1 },
+    { obj: '9.1.4.10', pts: 2, type: 'num',
+      text: '(<i>x</i> − 2)² + (<i>y</i> + 1)² = 9 шеңбері <span class="vec">a</span>(−3; 4) векторына параллель көшірілді. Шыққан шеңбердің центрінің координаталарын және радиусын табыңыз.',
+      fields: [{ label: 'Центрі (x; y)', parts: XY, ans: [-1, 3], pts: 1 }, { label: 'Радиусы R', parts: ['R ='], ans: [3], pts: 1 }] },
+    { obj: '9.1.4.11', pts: 1, type: 'mc',
+      text: 'Центрі координаталар басында, коэффициенті <i>k</i> = −2 болатын гомотетия кезінде <i>A</i>(1; 3) нүктесі қандай нүктеге өтеді?',
+      options: ['(2; 6)', '(−0,5; −1,5)', '(−2; −6)', '(−1; −3)'], correct: 2 },
+    { obj: '9.1.4.11; 9.1.4.12', pts: 2, type: 'num',
+      text: 'а) Ұзындығы <i>AB</i> = 5 см кесінді <i>O</i> центрлі, <i>k</i> = 3 гомотетия кезінде <i>A′B′</i> кесіндісіне өтті. <i>A′B′</i> ұзындығын табыңыз.<br>ә) Периметрі 12 см үшбұрыш <i>k</i> = −<span class="frac"><span>1</span><span>2</span></span> гомотетиямен түрлендірілді. Шыққан үшбұрыштың периметрін табыңыз.',
+      svg: () => figHomothety(3),
+      fields: [{ label: "а) A′B′ (см)", parts: [''], ans: [15], pts: 1 }, { label: 'ә) Периметрі (см)', parts: [''], ans: [6], pts: 1 }] },
+    { obj: '9.1.4.13', pts: 1, type: 'num',
+      text: '△<i>ABC</i> ∼ △<i>MNK</i>, мұндағы <i>AB</i> = 6 см, <i>BC</i> = 8 см, <i>MN</i> = 9 см. <i>NK</i> қабырғасын табыңыз.',
+      svg: () => figSimilar({ s1: 110, s2: 165, n1: ['A', 'B', 'C'], n2: ['M', 'N', 'K'], l1: { AB: '6', BC: '8' }, l2: { AB: '9', BC: '?' } }),
+      fields: [{ label: 'NK (см)', parts: [''], ans: [12], pts: 1 }] },
+    { obj: '9.1.4.14', pts: 2, type: 'num',
+      text: '<i>ABC</i> үшбұрышында <i>DE</i> ∥ <i>AC</i>, <i>D</i> ∈ <i>AB</i>, <i>E</i> ∈ <i>BC</i>. <i>BD</i> = 4 см, <i>DA</i> = 2 см, <i>DE</i> = 6 см, <i>BE</i> = 5 см.<br>а) <i>AC</i> қабырғасын табыңыз; ә) <i>BC</i> қабырғасын табыңыз.',
+      svg: () => figParallel({ BD: 4, DA: 2, DE: 6, BE: 5 }),
+      fields: [{ label: 'а) AC (см)', parts: [''], ans: [9], pts: 1 }, { label: 'ә) BC (см)', parts: [''], ans: [7.5], pts: 1 }] },
+    { obj: '9.1.4.15', pts: 2, type: 'num',
+      text: '<i>ABC</i> тікбұрышты үшбұрышында ∠<i>C</i> = 90°, <i>CH</i> – гипотенузаға түсірілген биіктік. <i>AH</i> = 9 см, <i>HB</i> = 16 см.<br>а) <i>CH</i> биіктігін табыңыз; ә) <i>AC</i> катетін табыңыз.',
+      svg: () => figRight({ AH: 9, HB: 16 }),
+      fields: [{ label: 'а) CH (см)', parts: [''], ans: [12], pts: 1 }, { label: 'ә) AC (см)', parts: [''], ans: [15], pts: 1 }] },
+    { obj: '9.1.4.16', pts: 2, type: 'num',
+      text: '<i>ABC</i> үшбұрышында <i>AD</i> – биссектриса. <i>AB</i> = 12 см, <i>AC</i> = 8 см, <i>BC</i> = 15 см. <i>BD</i> және <i>DC</i> кесінділерін табыңыз.',
+      svg: () => figBisector({ ab: 12, ac: 8, AB: '12', AC: '8' }),
+      fields: [{ label: 'BD (см)', parts: [''], ans: [9], pts: 1 }, { label: 'DC (см)', parts: [''], ans: [6], pts: 1 }] },
+    { obj: '9.1.4.17', pts: 2, type: 'num',
+      text: 'а) △<i>ABC</i> ∼ △<i>A</i>₁<i>B</i>₁<i>C</i>₁, <i>AB</i> : <i>A</i>₁<i>B</i>₁ = 2 : 3, ал <i>S</i><sub>ABC</sub> = 20 см². △<i>A</i>₁<i>B</i>₁<i>C</i>₁ ауданын табыңыз.<br>ә) Екі ұқсас үшбұрыштың аудандары 25 см² және 49 см². Кіші үшбұрыштың периметрі 20 см. Үлкен үшбұрыштың периметрін табыңыз.',
+      fields: [{ label: 'а) S (см²)', parts: [''], ans: [45], pts: 1 }, { label: 'ә) P (см)', parts: [''], ans: [28], pts: 1 }] }
+  ],
+  2: [
+    { obj: '9.1.4.8', pts: 1, type: 'mc',
+      text: 'Қозғалыстың негізгі қасиетін көрсетіңіз.',
+      options: ['Кесінділердің ұзындығын 2 есе арттырады', 'Нүктелер арасындағы қашықтықты сақтайды', 'Бұрыштардың шамасын өзгертеді', 'Түзуді шеңберге бейнелейді'], correct: 1 },
+    { obj: '9.1.4.9', pts: 2, type: 'num',
+      text: '<i>ABC</i> үшбұрышының төбелері: <i>A</i>(−3; 1), <i>B</i>(−1; 4), <i>C</i>(−4; 3). <i>Oy</i> осіне қатысты симметрия кезінде үшбұрыш <i>A′B′C′</i> үшбұрышына өтеді. <i>A′</i> және <i>C′</i> нүктелерінің координаталарын табыңыз.',
+      svg: () => coordGrid({ min: -6, max: 6, cell: 24, shapes: [{ pts: [[-3, 1], [-1, 4], [-4, 3]], names: ['A', 'B', 'C'] }] }),
+      fields: [{ label: "A′(x; y)", parts: XY, ans: [3, 1], pts: 1 }, { label: "C′(x; y)", parts: XY, ans: [4, 3], pts: 1 }] },
+    { obj: '9.1.4.8; 9.1.4.9', pts: 2, type: 'num',
+      text: '<i>M</i>(−3; 4) нүктесін алдымен <span class="vec">a</span>(2; −5) векторына параллель көшіріп, <i>M′</i> нүктесін алды. Содан кейін <i>M′</i> нүктесін <i>Ox</i> осіне қатысты симметриямен түрлендіріп, <i>M″</i> нүктесін алды. <i>M′</i> және <i>M″</i> нүктелерінің координаталарын табыңыз.',
+      fields: [{ label: "M′(x; y)", parts: XY, ans: [-1, -1], pts: 1 }, { label: "M″(x; y)", parts: XY, ans: [-1, 1], pts: 1 }] },
+    { obj: '9.1.4.9', pts: 1, type: 'mc',
+      text: '<i>B</i>(0; 4) нүктесін координаталар басы <i>O</i>-ны центр етіп, сағат тілі <b>бойынша</b> 90°-қа бұрғанда қандай нүкте шығады?',
+      svg: () => coordGrid({ min: -5, max: 5, cell: 24, points: [{ x: 0, y: 4, name: 'B', dx: 12, dy: -4 }] }),
+      options: ['(−4; 0)', '(0; −4)', '(4; 0)', '(4; 4)'], correct: 2 },
+    { obj: '9.1.4.10', pts: 2, type: 'num',
+      text: '(<i>x</i> + 1)² + (<i>y</i> − 3)² = 16 шеңбері <span class="vec">a</span>(4; −2) векторына параллель көшірілді. Шыққан шеңбердің центрінің координаталарын және радиусын табыңыз.',
+      fields: [{ label: 'Центрі (x; y)', parts: XY, ans: [3, 1], pts: 1 }, { label: 'Радиусы R', parts: ['R ='], ans: [4], pts: 1 }] },
+    { obj: '9.1.4.11', pts: 1, type: 'mc',
+      text: 'Центрі координаталар басында, коэффициенті <i>k</i> = 3 болатын гомотетия кезінде <i>A</i>(−2; 1) нүктесі қандай нүктеге өтеді?',
+      options: ['(−6; 3)', '(6; −3)', '(1; 4)', '(−5; 3)'], correct: 0 },
+    { obj: '9.1.4.11; 9.1.4.12', pts: 2, type: 'num',
+      text: 'а) Ұзындығы <i>AB</i> = 4 см кесінді <i>O</i> центрлі, <i>k</i> = −3 гомотетия кезінде <i>A′B′</i> кесіндісіне өтті. <i>A′B′</i> ұзындығын табыңыз.<br>ә) Периметрі 30 см үшбұрыш <i>k</i> = <span class="frac"><span>2</span><span>3</span></span> гомотетиямен түрлендірілді. Шыққан үшбұрыштың периметрін табыңыз.',
+      svg: () => figHomothety(-3),
+      fields: [{ label: "а) A′B′ (см)", parts: [''], ans: [12], pts: 1 }, { label: 'ә) Периметрі (см)', parts: [''], ans: [20], pts: 1 }] },
+    { obj: '9.1.4.13', pts: 1, type: 'num',
+      text: '△<i>ABC</i> ∼ △<i>DEF</i>, мұндағы <i>AB</i> = 10 см, <i>AC</i> = 15 см, <i>DE</i> = 4 см. <i>DF</i> қабырғасын табыңыз.',
+      svg: () => figSimilar({ s1: 170, s2: 75, n1: ['A', 'B', 'C'], n2: ['D', 'E', 'F'], l1: { AB: '10', AC: '15' }, l2: { AB: '4', AC: '?' } }),
+      fields: [{ label: 'DF (см)', parts: [''], ans: [6], pts: 1 }] },
+    { obj: '9.1.4.14', pts: 2, type: 'num',
+      text: '<i>ABC</i> үшбұрышында <i>DE</i> ∥ <i>AC</i>, <i>D</i> ∈ <i>AB</i>, <i>E</i> ∈ <i>BC</i>. <i>BD</i> = 6 см, <i>DA</i> = 3 см, <i>DE</i> = 8 см, <i>BE</i> = 4 см.<br>а) <i>AC</i> қабырғасын табыңыз; ә) <i>BC</i> қабырғасын табыңыз.',
+      svg: () => figParallel({ BD: 6, DA: 3, DE: 8, BE: 4 }),
+      fields: [{ label: 'а) AC (см)', parts: [''], ans: [12], pts: 1 }, { label: 'ә) BC (см)', parts: [''], ans: [6], pts: 1 }] },
+    { obj: '9.1.4.15', pts: 2, type: 'num',
+      text: '<i>ABC</i> тікбұрышты үшбұрышында ∠<i>C</i> = 90°, <i>CH</i> – гипотенузаға түсірілген биіктік. <i>AH</i> = 18 см, <i>HB</i> = 32 см.<br>а) <i>CH</i> биіктігін табыңыз; ә) <i>AC</i> катетін табыңыз.',
+      svg: () => figRight({ AH: 18, HB: 32 }),
+      fields: [{ label: 'а) CH (см)', parts: [''], ans: [24], pts: 1 }, { label: 'ә) AC (см)', parts: [''], ans: [30], pts: 1 }] },
+    { obj: '9.1.4.16', pts: 2, type: 'num',
+      text: '<i>ABC</i> үшбұрышында <i>AD</i> – биссектриса. <i>AB</i> = 10 см, <i>AC</i> = 15 см, <i>BC</i> = 20 см. <i>BD</i> және <i>DC</i> кесінділерін табыңыз.',
+      svg: () => figBisector({ ab: 10, ac: 15, AB: '10', AC: '15' }),
+      fields: [{ label: 'BD (см)', parts: [''], ans: [8], pts: 1 }, { label: 'DC (см)', parts: [''], ans: [12], pts: 1 }] },
+    { obj: '9.1.4.17', pts: 2, type: 'num',
+      text: 'а) △<i>ABC</i> ∼ △<i>A</i>₁<i>B</i>₁<i>C</i>₁, <i>AB</i> : <i>A</i>₁<i>B</i>₁ = 3 : 4, ал <i>S</i><sub>ABC</sub> = 27 см². △<i>A</i>₁<i>B</i>₁<i>C</i>₁ ауданын табыңыз.<br>ә) Екі ұқсас үшбұрыштың аудандары 16 см² және 36 см². Кіші үшбұрыштың периметрі 12 см. Үлкен үшбұрыштың периметрін табыңыз.',
+      fields: [{ label: 'а) S (см²)', parts: [''], ans: [48], pts: 1 }, { label: 'ә) P (см)', parts: [''], ans: [18], pts: 1 }] }
+  ]
+};
+
+/* ================== КҮЙ ================== */
+const $ = id => document.getElementById(id);
+const S = { name: '', cls: '', variant: 0, tasks: [], answers: [], cur: 0, left: TOTAL_TIME, timerId: null,
+  running: false, blurCount: 0, hiddenNow: false, startedAt: 0, localAttempts: 1 };
+
+/* ================== БАСТАПҚЫ БЕТ ================== */
+function checkStart() {
+  const ok = $('fio').value.trim().length >= 3 && $('cls').value && S.variant;
+  $('btnNext').disabled = !ok;
+}
+$('fio').addEventListener('input', checkStart);
+$('cls').addEventListener('change', checkStart);
+document.querySelectorAll('#variants label').forEach(lb => lb.addEventListener('click', () => {
+  document.querySelectorAll('#variants label').forEach(x => x.classList.remove('on'));
+  lb.classList.add('on'); S.variant = Number(lb.dataset.v); checkStart();
+}));
+$('btnNext').addEventListener('click', startTest);
+
+function startTest() {
+  S.name = $('fio').value.trim().replace(/\s+/g, ' ');
+  S.cls = $('cls').value;
+  S.tasks = VARIANTS[S.variant];
+  S.answers = S.tasks.map(t => t.type === 'mc' ? { mc: null } : { f: t.fields.map(f => f.parts.map(() => '')) });
+  const key = TEST_ID + '_att_' + (S.name.toLowerCase() + '_' + S.cls);
+  try { S.localAttempts = (Number(localStorage.getItem(key)) || 0) + 1; localStorage.setItem(key, S.localAttempts); } catch (e) { S.localAttempts = 1; }
+  $('startScreen').classList.add('hidden');
+  $('testScreen').classList.remove('hidden');
+  $('whoLine').textContent = `${S.name} · ${S.cls} · ${S.variant}-нұсқа`;
+  S.running = true; S.startedAt = Date.now(); S.left = TOTAL_TIME;
+  tick(); S.timerId = setInterval(tick, 1000);
+  renderMap(); renderTask(0);
+  window.scrollTo(0, 0);
+}
+
+/* ================== ТАЙМЕР ================== */
+function fmt(s) { const m = Math.floor(s / 60), x = s % 60; return String(m).padStart(2, '0') + ':' + String(x).padStart(2, '0'); }
+function tick() {
+  S.left = TOTAL_TIME - Math.floor((Date.now() - S.startedAt) / 1000);
+  if (S.left <= 0) { S.left = 0; $('timer').textContent = '00:00'; finish('Уақыт бітті'); return; }
+  $('timer').textContent = fmt(S.left);
+  $('timer').classList.toggle('low', S.left <= 300);
+}
+
+/* ================== ТАПСЫРМАНЫ КӨРСЕТУ ================== */
+function isAnswered(i) {
+  const a = S.answers[i];
+  return a.mc !== undefined ? a.mc !== null : a.f.every(f => f.every(v => String(v).trim() !== ''));
+}
+function renderMap() {
+  $('qmap').innerHTML = S.tasks.map((t, i) => `<button data-i="${i}" class="${isAnswered(i) ? 'done' : ''} ${i === S.cur ? 'cur' : ''}">${i + 1}</button>`).join('');
+  $('qmap').querySelectorAll('button').forEach(b => b.onclick = () => renderTask(Number(b.dataset.i)));
+}
+const LETTERS = ['A', 'B', 'C', 'D'];
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+
+function renderTask(i) {
+  S.cur = i; const t = S.tasks[i], a = S.answers[i];
+  let h = `<div class="qhead"><h2>${i + 1}-тапсырма</h2><span class="pts">${t.pts} балл · ${t.obj}</span></div>`;
+  h += `<div class="qtext">${t.text}</div>`;
+  if (t.svg) h += `<div class="figbox">${t.svg()}</div>`;
+  if (t.type === 'mc') {
+    h += '<div class="opts">' + t.options.map((o, k) =>
+      `<label class="opt ${a.mc === k ? 'on' : ''}"><input type="radio" name="mc" value="${k}" ${a.mc === k ? 'checked' : ''}><span class="let">${LETTERS[k]})</span><span>${o}</span></label>`).join('') + '</div>';
+  } else {
+    t.fields.forEach((f, fi) => {
+      h += `<div class="field"><div class="flabel">${f.label}</div><div class="parts">`;
+      f.parts.forEach((p, pi) => {
+        h += `<div class="part"><div class="row">${p ? `<span>${p}</span>` : ''}<input type="text" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" data-f="${fi}" data-p="${pi}" value="${esc(a.f[fi][pi])}" placeholder="жауап"></div>
+              <div class="keys" ${p ? '' : 'style="padding-left:0"'}><button type="button" data-k="-" data-f="${fi}" data-p="${pi}">−</button><button type="button" data-k="/" data-f="${fi}" data-p="${pi}">/</button></div></div>`;
+      });
+      h += '</div></div>';
+    });
+    h += '<div class="hint">Бөлшекті a/b түрінде (мысалы, 15/2) немесе ондық бөлшек түрінде (7,5) жазуға болады.</div>';
+  }
+  $('qcard').innerHTML = h;
+
+  if (t.type === 'mc') {
+    $('qcard').querySelectorAll('input[name=mc]').forEach(r => r.onchange = () => {
+      a.mc = Number(r.value);
+      $('qcard').querySelectorAll('.opt').forEach((o, k) => o.classList.toggle('on', k === a.mc));
+      renderMap();
+    });
+  } else {
+    $('qcard').querySelectorAll('input[data-f]').forEach(inp => inp.oninput = () => {
+      a.f[inp.dataset.f][inp.dataset.p] = inp.value; renderMap();
+    });
+    $('qcard').querySelectorAll('.keys button').forEach(b => {
+      b.addEventListener('mousedown', e => e.preventDefault());
+      b.addEventListener('click', () => {
+        const inp = $('qcard').querySelector(`input[data-f="${b.dataset.f}"][data-p="${b.dataset.p}"]`);
+        insertChar(inp, b.dataset.k);
+        a.f[b.dataset.f][b.dataset.p] = inp.value; renderMap();
+      });
+    });
+  }
+  $('btnPrev').disabled = i === 0;
+  $('btnFwd').disabled = i === S.tasks.length - 1;
+  renderMap();
+}
+function insertChar(inp, ch) {
+  const v = inp.value;
+  if (ch === '-') { // минус санның алдына қойылады / алынады
+    inp.value = /^\s*[-−]/.test(v) ? v.replace(/^\s*[-−]/, '') : '-' + v.trimStart();
+    inp.focus(); try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (err) {}
+    return;
+  }
+  let s = (document.activeElement === inp && inp.selectionStart != null) ? inp.selectionStart : v.length;
+  let e = (document.activeElement === inp && inp.selectionEnd != null) ? inp.selectionEnd : v.length;
+  inp.value = v.slice(0, s) + ch + v.slice(e);
+  inp.focus();
+  try { inp.setSelectionRange(s + 1, s + 1); } catch (err) {}
+}
+$('btnPrev').onclick = () => { if (S.cur > 0) { renderTask(S.cur - 1); window.scrollTo(0, 0); } };
+$('btnFwd').onclick = () => { if (S.cur < S.tasks.length - 1) { renderTask(S.cur + 1); window.scrollTo(0, 0); } };
+
+/* ================== БЕТТІ ЖИЫСТЫРУДЫ БАҚЫЛАУ ================== */
+document.addEventListener('visibilitychange', () => {
+  if (!S.running) return;
+  if (document.hidden) {
+    if (!S.hiddenNow) { S.hiddenNow = true; S.blurCount++; }
+  } else if (S.hiddenNow) {
+    S.hiddenNow = false;
+    $('mBlurText').innerHTML = `Сіз тест кезінде бетті жиыстырдыңыз немесе басқа қойындыға өттіңіз (<b>${S.blurCount} рет</b>).<br>Әр жиыстыру үшін бағаңыз <b>1 балға төмендетіледі</b>. Бұл мұғалімге хабарланады.<br>Тест жалғасады.`;
+    $('mBlur').classList.add('show');
+  }
+});
+$('mBlurOk').onclick = () => $('mBlur').classList.remove('show');
+window.addEventListener('beforeunload', e => { if (S.running) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ================== АЯҚТАУ ================== */
+$('btnFinish').onclick = () => {
+  const un = S.tasks.filter((t, i) => !isAnswered(i)).length;
+  $('mFinishText').innerHTML = un ? `Жауап берілмеген тапсырмалар саны: <b>${un}</b>.<br>Тестті аяқтауға сенімдісіз бе?` : 'Барлық тапсырмаға жауап бердіңіз. Тестті аяқтайсыз ба?';
+  $('mFinish').classList.add('show');
+};
+$('mFinishNo').onclick = () => $('mFinish').classList.remove('show');
+$('mFinishYes').onclick = () => { $('mFinish').classList.remove('show'); finish('Оқушы аяқтады'); };
+
+function parseNum(v) {
+  let s = String(v).trim().replace(/\s+/g, '').replace(/[−–—]/g, '-').replace(/,/g, '.');
+  if (!s) return NaN;
+  const num = '[-+]?\\d+(?:\\.\\d+)?';
+  if (new RegExp('^' + num + '$').test(s)) return Number(s);
+  const m = s.match(new RegExp('^(' + num + ')/(' + num + ')$'));
+  if (m) { const d = Number(m[2]); return d === 0 ? NaN : Number(m[1]) / d; }
+  return NaN;
+}
+function grade() {
+  return S.tasks.map((t, i) => {
+    const a = S.answers[i];
+    if (t.type === 'mc') return a.mc === t.correct ? t.pts : 0;
+    let sc = 0;
+    t.fields.forEach((f, fi) => {
+      const ok = f.ans.every((ans, pi) => { const x = parseNum(a.f[fi][pi]); return !isNaN(x) && Math.abs(x - ans) < 1e-6; });
+      if (ok) sc += f.pts;
+    });
+    return sc;
+  });
+}
+
+function finish(how) {
+  if (!S.running) return;
+  S.running = false; clearInterval(S.timerId);
+  document.querySelectorAll('.modal').forEach(m => m.classList.remove('show'));
+  const per = grade();
+  const raw = per.reduce((s, x) => s + x, 0);
+  const penalty = Math.min(raw, S.blurCount * PENALTY_PER_BLUR);
+  const score = raw - penalty;
+  const spent = Math.min(TOTAL_TIME, Math.round((Date.now() - S.startedAt) / 1000));
+  const details = per.map((x, i) => `${i + 1}) ${x}/${S.tasks[i].pts}`).join('; ');
+  const payload = { name: S.name, cls: S.cls, variant: S.variant, score, max: MAX_SCORE, raw, penalty,
+    blurCount: S.blurCount, timeSpent: fmt(spent), finishType: how, details, localAttempts: S.localAttempts };
+
+  $('testScreen').classList.add('hidden');
+  $('resultScreen').classList.remove('hidden');
+  let h = `<div class="doc-head center"><div class="kind">ТЖБ №2 · Геометрия · 9Ә</div><h1>Тест аяқталды</h1></div>
+    <div class="meta"><b>Оқушы:</b><span>${esc(S.name)}</span><b>Сынып:</b><span>${S.cls}</span><b>Нұсқа:</b><span>${S.variant}</span>
+    <b>Жұмсалған уақыт:</b><span>${fmt(spent)}</span><b>Аяқталуы:</b><span>${how}</span></div>
+    <div class="center"><div class="muted">Сіздің нәтижеңіз</div><div class="score">${score} / ${MAX_SCORE}</div></div>`;
+  if (S.blurCount) h += `<p class="center" style="color:var(--bad)">Бетті жиыстыру: ${S.blurCount} рет. Бастапқы балл ${raw}, айыппұл −${penalty}.</p>`;
+  h += `<table class="res"><tr><th>№</th><th>Мақсат</th><th>Балл</th></tr>` +
+    per.map((x, i) => `<tr><td>${i + 1}</td><td>${S.tasks[i].obj}</td><td>${x} / ${S.tasks[i].pts}</td></tr>`).join('') + '</table>';
+  h += `<div class="status" id="sendStatus">Нәтиже мұғалімге жіберілуде…</div>
+        <div class="btn-row hidden" id="retryRow" style="justify-content:center"><button class="btn" id="btnRetry">Қайта жіберу</button></div>`;
+  $('resultCard').innerHTML = h;
+  window.scrollTo(0, 0);
+  send(payload);
+  $('btnRetry') && ($('btnRetry').onclick = () => send(payload));
+}
+
+function send(payload) {
+  const st = $('sendStatus');
+  if (!SCRIPT_URL || SCRIPT_URL.indexOf('PASTE_') === 0) {
+    st.className = 'status bad'; st.textContent = 'Apps Script URL-і орнатылмаған — нәтиже кестеге жіберілмеді. Мұғалімге хабарлаңыз.'; return;
+  }
+  st.className = 'status'; st.textContent = 'Нәтиже мұғалімге жіберілуде…';
+  fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+    .then(() => { st.className = 'status ok'; st.textContent = '✓ Нәтиже мұғалімге жіберілді. Бетті жабуға болады.'; $('retryRow').classList.add('hidden'); })
+    .catch(() => { st.className = 'status bad'; st.textContent = 'Жіберу кезінде қате шықты. Интернетті тексеріп, «Қайта жіберу» батырмасын басыңыз.'; $('retryRow').classList.remove('hidden'); });
+}
+</script>
+</body>
+</html>
